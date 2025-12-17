@@ -246,63 +246,6 @@ task-management/
     └── vite.config.js
 ```
 
-## 🔒 RBAC Implementation
-
-### Backend (NestJS)
-
-#### Role Enum
-
-```typescript
-export enum Role {
-  USER = "USER",
-  ADMIN = "ADMIN",
-}
-```
-
-#### Roles Decorator
-
-```typescript
-export const Roles = (...roles: Role[]) => SetMetadata("roles", roles);
-```
-
-#### Roles Guard
-
-```typescript
-@Injectable()
-export class RolesGuard implements CanActivate {
-  canActivate(context: ExecutionContext): boolean {
-    const roles = this.reflector.get<Role[]>("roles", context.getHandler());
-    const user = context.switchToHttp().getRequest().user;
-    return roles.includes(user.role);
-  }
-}
-```
-
-#### Controller Usage
-
-```typescript
-@Roles(Role.ADMIN)
-@Delete(':id')
-deleteTask(@Param('id') id: string) {
-  return this.taskService.deleteTask(id);
-}
-```
-
-### Frontend (React)
-
-Role-based UI rendering:
-
-```javascript
-const { role } = jwtDecode(token);
-
-{
-  role === "USER" && <CreateTaskButton />;
-}
-{
-  role === "ADMIN" && <DeleteButton />;
-}
-```
-
 ## 📊 API Endpoints
 
 ### Authentication
